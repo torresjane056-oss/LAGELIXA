@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAGELIXA - Transforma Tu Cuerpo</title>
+    <!-- Carga de Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de la fuente Inter y el esquema de color -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        :root {
+            --color-primary: #3730a3; /* Indigo 700 - Azul Marino Oscuro */
+            --color-accent: #6366f1;  /* Indigo 500 - Azul Brillante */
+            --color-bg: #0f172a;      /* Slate 900 - Negro muy oscuro */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg);
+            color: #f8fafc; /* Slate 50 - Blanco suave */
+            scroll-behavior: smooth; /* Asegura un desplazamiento suave */
+        }
+        /* Estilos personalizados para la rutina - asegurando que solo uno sea visible */
+        .routine-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .routine-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- BARRA DE NAVEGACIÓN (HEADER) -->
+    <nav id="inicio" class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-sm shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <span class="text-3xl font-extrabold tracking-tight text-indigo-400">LAGELIXA</span>
+                </div>
+                
+                <!-- Links de Escritorio -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-sm font-medium text-slate-200 hover:text-indigo-400 transition duration-150">Inicio</a>
+                    <a href="#rutina" class="text-sm font-medium text-slate-200 hover:text-indigo-400 transition duration-150">Rutina</a>
+                    <a href="#beneficios" class="text-sm font-medium text-slate-200 hover:text-indigo-400 transition duration-150">Beneficios</a>
+                    <a href="#contactos" class="text-sm font-medium text-slate-200 hover:text-indigo-400 transition duration-150">Contactos</a>
+                </div>
+                
+                <!-- Links de Móvil (Ahora con mejor espaciado para touch) -->
+                <div class="md:hidden flex space-x-2 items-center">
+                    <!-- Los href ahora son correctos y apuntan a los IDs de las secciones -->
+                    <a href="#inicio" class="px-2 py-1 text-sm font-medium text-slate-200 hover:text-indigo-400 transition duration-150 rounded-md">Inicio</a>
+                    <a href="#rutina" class="px-2 py-1 text-sm font-medium text-slate-200 hover:text-indigo-400 transition duration-150 rounded-md">Rutina</a>
+                    <a href="#beneficios" class="px-2 py-1 text-sm font-medium text-slate-200 hover:text-indigo-400 transition duration-150 rounded-md">Beneficios</a>
+                    <a href="#contactos" class="px-2 py-1 text-sm font-medium text-slate-200 hover:text-indigo-400 transition duration-150 rounded-md">Contactos</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-12 md:py-20">
+
+        <!-- SECCIÓN DE CABECERA Y TÍTULO -->
+        <section class="max-w-4xl mx-auto px-6 text-center mb-16">
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-4">
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-indigo-600">
+                    Transforma Tu Cuerpo
+                </span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-400 font-light">
+                Rutina de ejercicios efectivos, sin necesidad de gimnasio. Entrena a tu ritmo, en casa.
+            </p>
+            <a href="#rutina" class="mt-8 inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-full shadow-lg text-white bg-indigo-600 hover:bg-indigo-700 transition duration-300 transform hover:scale-[1.03] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 focus:ring-offset-slate-900">
+                Ver Rutina Semanal
+            </a>
+        </section>
+
+        <!-- SECCIÓN DE RUTINA SEMANAL INTERACTIVA -->
+        <section id="rutina" class="max-w-6xl mx-auto px-6 py-12 md:py-20">
+            <h2 class="text-4xl font-bold text-center text-indigo-400 mb-10">Tu Plan de Entrenamiento</h2>
+
+            <!-- Selector de Día -->
+            <div class="flex justify-center flex-wrap gap-3 mb-12">
+                <!-- Botón Lunes (L) - Inicia activo -->
+                <button data-day="lunes" class="day-tab px-4 py-2 rounded-lg font-semibold transition duration-200 bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/50">L</button>
+                <!-- Botón Martes (M) -->
+                <button data-day="martes" class="day-tab px-4 py-2 rounded-lg font-semibold transition duration-200 bg-slate-700 hover:bg-indigo-700 text-slate-200 hover:text-white">M</button>
+                <!-- Botón Miércoles (Mi) - Descanso -->
+                <button data-day="miercoles" class="day-tab px-4 py-2 rounded-lg font-semibold transition duration-200 bg-slate-700 hover:bg-indigo-700 text-slate-200 hover:text-white">Mi</button>
+                <!-- Botón Jueves (J) -->
+                <button data-day="jueves" class="day-tab px-4 py-2 rounded-lg font-semibold transition duration-200 bg-slate-700 hover:bg-indigo-700 text-slate-200 hover:text-white">J</button>
+                <!-- Botón Viernes (V) -->
+                <button data-day="viernes" class="day-tab px-4 py-2 rounded-lg font-semibold transition duration-200 bg-slate-700 hover:bg-indigo-700 text-slate-200 hover:text-white">V</button>
+                <!-- Botón Fin de Semana (F) - Calentamiento/Descanso -->
+                <button data-day="finde" class="day-tab px-4 py-2 rounded-lg font-semibold transition duration-200 bg-slate-700 hover:bg-indigo-700 text-slate-200 hover:text-white">F</button>
+            </div>
+
+            <!-- Contenido de la Rutina (Empieza con Lunes activo) -->
+            <div id="routine-display" class="bg-slate-800 p-6 md:p-10 rounded-xl shadow-2xl border border-indigo-700/50">
+
+                <!-- LUNES: Pecho y Tríceps -->
+                <div id="lunes-content" class="routine-content active">
+                    <h3 class="text-3xl font-bold text-indigo-400 mb-6">Lunes: Pecho y Tríceps (Fuerza Pura)</h3>
+                    <p class="text-slate-300 mb-8">Concéntrate en la forma y realiza los movimientos de manera controlada para maximizar la activación muscular.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <h4 class="text-xl font-semibold text-white">Flexiones Estándar</h4>
+                            <p class="text-sm text-slate-400">3 series x 10-15 repeticiones.</p>
+                        </div>
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <h4 class="text-xl font-semibold text-white">Flexiones Diamante</h4>
+                            <p class="text-sm text-slate-400">3 series x Máximas repeticiones (foco en tríceps).</p>
+                        </div>
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <h4 class="text-xl font-semibold text-white">Fondos en Silla (Dips)</h4>
+                            <p class="text-sm text-slate-400">3 series x 10-15 repeticiones.</p>
+                        </div>
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <h4 class="text-xl font-semibold text-white">Flexiones Inclinadas</h4>
+                            <p class="text-sm text-slate-400">3 series x 15 repeticiones (para fatiga).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MARTES: Pierna y Core -->
+                <div id="martes-content" class="routine-content">
+                    <h3 class="text-3xl font-bold text-indigo-400 mb-6">Martes: Pierna y Core (Estabilidad)</h3>
+                    <p class="text-slate-300 mb-8">El tren inferior es clave para la fuerza funcional. Trabaja con peso corporal y enfócate en la activación del Core.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <h4 class="text-xl font-semibold text-white">Sentadillas</h4>
+                            <p class="text-sm text-slate-400">4 series x 15-20 repeticiones.</p>
+                        </div>
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <h4 class="text-xl font-semibold text-white">Zancadas</h4>
+                            <p class="text-sm text-slate-400">3 series x 10 repeticiones por pierna.</p>
+                        </div>
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <h4 class="text-xl font-semibold text-white">Plancha (Plank)</h4>
+                            <p class="text-sm text-slate-400">3 series x 45-60 segundos.</p>
+                        </div>
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <h4 class="text-xl font-semibold text-white">Patadas de Tijera</h4>
+                            <p class="text-sm text-slate-400">3 series x 30 segundos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MIÉRCOLES: Descanso -->
+                <div id="miercoles-content" class="routine-content text-center">
+                    <h3 class="text-3xl font-bold text-slate-300 mb-6">Miércoles: ¡Descanso Total!</h3>
+                    <p class="text-slate-300 mb-4">El descanso es esencial para la recuperación muscular y el crecimiento. Aprovecha este día para recargar energías.</p>
+                    <p class="text-xl font-semibold text-slate-300">Recomendación: Caminata suave o estiramiento profundo.</p>
+                </div>
+
+                <!-- JUEVES: Hombros y Core -->
+                <div id="jueves-content" class="routine-content">
+                    <h3 class="text-3xl font-bold text-indigo-400 mb-6">Jueves: Hombros y Core (Estabilidad y Empuje)</h3>
+                    <p class="text-slate-300 mb-8">Desarrolla hombros fuertes y un Core sólido para el progreso en movimientos más avanzados.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <h4 class="text-xl font-semibold text-white">Flexiones de Pica</h4>
+                            <p class="text-sm text-slate-400">3 series x 8-12 repeticiones.</p>
+                        </div>
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <h4 class="text-xl font-semibold text-white">Plancha Lateral</h4>
+                            <p class="text-sm text-slate-400">3 series x 30 segundos por lado.</p>
+                        </div>
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <h4 class="text-xl font-semibold text-white">Toques de Hombro</h4>
+                            <p class="text-sm text-slate-400">3 series x 15 repeticiones por lado.</p>
+                        </div>
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <h4 class="text-xl font-semibold text-white">V-Ups</h4>
+                            <p class="text-sm text-slate-400">3 series x 10 repeticiones.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIERNES: Fuerza y Resistencia -->
+                <div id="viernes-content" class="routine-content">
+                    <h3 class="text-3xl font-bold text-indigo-400 mb-6">Viernes: Fuerza y Resistencia (Metabólico)</h3>
+                    <p class="text-slate-300 mb-8">Un entrenamiento de alta intensidad para quemar calorías y aumentar la resistencia cardiovascular y muscular.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <h4 class="text-xl font-semibold text-white">Burpees</h4>
+                            <p class="text-sm text-slate-400">4 series x 10 repeticiones (con la máxima velocidad).</p>
+                        </div>
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <h4 class="text-xl font-semibold text-white">Mountain Climbers</h4>
+                            <p class="text-sm text-slate-400">4 series x 45 segundos.</p>
+                        </div>
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <h4 class="text-xl font-semibold text-white">Sentadillas con Salto</h4>
+                            <p class="text-sm text-slate-400">3 series x 15 repeticiones.</p>
+                        </div>
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <h4 class="text-xl font-semibold text-white">Saltos de Estrella</h4>
+                            <p class="text-sm text-slate-400">3 series x 60 segundos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FIN DE SEMANA (SÁBADO Y DOMINGO): Recuperación -->
+                <div id="finde-content" class="routine-content text-center">
+                    <h3 class="text-3xl font-bold text-slate-300 mb-6">F: Fin de Semana (Recuperación Activa y Descanso)</h3>
+                    <p class="text-slate-300 mb-4">Dos días clave para consolidar las ganancias y prevenir lesiones. El Sábado es de movimiento suave y el Domingo de descanso total.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                        <div class="p-6 rounded-lg bg-slate-700">
+                            <h4 class="text-2xl font-semibold text-white mb-2">Sábado: Movilidad</h4>
+                            <p class="text-slate-400">Realiza 30 minutos de estiramientos dinámicos o una sesión de yoga suave. Prioriza la flexibilidad en caderas y hombros.</p>
+                        </div>
+                        <div class="p-6 rounded-lg bg-slate-700">
+                            <h4 class="text-2xl font-semibold text-white mb-2">Domingo: Descanso Total</h4>
+                            <p class="text-slate-400">¡Descanso absoluto! Enfócate en la hidratación, nutrición y sueño de calidad. ¡Prepara tu cuerpo para el lunes!</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE BENEFICIOS -->
+        <section id="beneficios" class="max-w-6xl mx-auto px-6 py-12 md:py-20">
+            <h2 class="text-4xl font-bold text-center text-indigo-400 mb-10">Beneficios de la Calistenia</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-6 rounded-xl bg-slate-800 shadow-xl border-t-4 border-indigo-500 hover:scale-[1.03] transition duration-300">
+                    <div class="text-5xl text-indigo-400 mb-3">💪</div>
+                    <h3 class="text-2xl font-semibold text-white mb-2">Fuerza Funcional</h3>
+                    <p class="text-slate-400">Desarrolla fuerza que se traduce en movimientos de la vida diaria.</p>
+                </div>
+                <div class="p-6 rounded-xl bg-slate-800 shadow-xl border-t-4 border-indigo-500 hover:scale-[1.03] transition duration-300">
+                    <div class="text-5xl text-indigo-400 mb-3">🏃‍♂️</div>
+                    <h3 class="text-2xl font-semibold text-white mb-2">Resistencia Corporal</h3>
+                    <p class="text-slate-400">Mejora la capacidad de tus músculos para soportar el ejercicio prolongado.</p>
+                </div>
+                <div class="p-6 rounded-xl bg-slate-800 shadow-xl border-t-4 border-indigo-500 hover:scale-[1.03] transition duration-300">
+                    <div class="text-5xl text-indigo-400 mb-3">🧘‍♀️</div>
+                    <h3 class="text-2xl font-semibold text-white mb-2">Flexibilidad y Control</h3>
+                    <p class="text-slate-400">Incrementa tu movilidad, coordinación y conciencia corporal.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE CONTACTO -->
+        <section id="contactos" class="max-w-4xl mx-auto px-6 py-12 md:py-20">
+            <h2 class="text-4xl font-bold text-center text-indigo-400 mb-10">Contáctanos</h2>
+            <div class="bg-slate-800 p-8 rounded-xl shadow-2xl border border-indigo-700/50">
+                <p class="text-slate-300 mb-6 text-center">¿Tienes preguntas sobre la rutina o quieres compartir tu progreso? Escríbenos.</p>
+
+                <form class="space-y-4">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-slate-300">Nombre Completo</label>
+                        <input type="text" id="name" class="mt-1 block w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-md text-white focus:ring-indigo-500 focus:border-indigo-500 placeholder-slate-400" placeholder="Tu nombre">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-slate-300">Correo Electrónico</label>
+                        <input type="email" id="email" class="mt-1 block w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-md text-white focus:ring-indigo-500 focus:border-indigo-500 placeholder-slate-400" placeholder="tu.correo@ejemplo.com">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-slate-300">Mensaje</label>
+                        <textarea id="message" rows="4" class="mt-1 block w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-md text-white focus:ring-indigo-500 focus:border-indigo-500 placeholder-slate-400" placeholder="Tu pregunta o comentario..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full px-4 py-2 text-white bg-indigo-600 rounded-md hover:bg-indigo-700 transition duration-150 font-semibold shadow-md shadow-indigo-500/50">
+                        Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 border-t border-indigo-900 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-slate-400 text-sm">
+            &copy; 2024 LAGELIXA. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- Script de Interactividad (Cambio de Pestañas de la Rutina) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const dayTabs = document.querySelectorAll('.day-tab');
+            const routineContents = document.querySelectorAll('.routine-content');
+            // Clase para el día seleccionado (Indigo/Azul Marino)
+            const activeClass = 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/50';
+            // Clase para todos los días inactivos (Slate/Negro Oscuro)
+            const inactiveClass = 'bg-slate-700 hover:bg-indigo-700 text-slate-200 hover:text-white';
+            
+            function showRoutine(day) {
+                // Ocultar todos los contenidos
+                routineContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+
+                // Mostrar el contenido correspondiente
+                const selectedContent = document.getElementById(day + '-content');
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+
+                // Actualizar los estilos de las pestañas
+                dayTabs.forEach(tab => {
+                    const tabDay = tab.getAttribute('data-day');
+
+                    // 1. Eliminar todas las clases de estado (activo/inactivo)
+                    tab.classList.remove(...activeClass.split(' '));
+                    tab.classList.remove(...inactiveClass.split(' '));
+                    
+                    if (tabDay === day) {
+                        // 2. Aplicar el estilo activo al día seleccionado
+                        tab.classList.add(...activeClass.split(' '));
+                    } else {
+                        // 3. Aplicar el estilo inactivo al resto de los días
+                        tab.classList.add(...inactiveClass.split(' '));
+                    }
+                });
+            }
+
+            dayTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const day = tab.getAttribute('data-day');
+                    showRoutine(day);
+                });
+            });
+
+            // Inicializar al cargar con el Lunes activo
+            showRoutine('lunes');
+        });
+    </script>
+
+</body>
+</html>
